@@ -1,0 +1,136 @@
+Here is the list of inputs:
+OPTIONS jobs 13
+OPTIONS queues 3
+OPTIONS allotments for queue  2 is   1
+OPTIONS quantum length for queue  2 is  10
+OPTIONS allotments for queue  1 is   1
+OPTIONS quantum length for queue  1 is  10
+OPTIONS allotments for queue  0 is   1
+OPTIONS quantum length for queue  0 is  10
+OPTIONS boost 0
+OPTIONS ioTime 5
+OPTIONS stayAfterIO False
+OPTIONS iobump False
+
+
+For each job, three defining characteristics are given:
+  startTime : at what time does the job enter the system
+  runTime   : the total CPU time needed by the job to finish
+  ioFreq    : every ioFreq time units, the job issues an I/O
+              (the I/O takes ioTime units to complete)
+
+Job List:
+  Job  0: startTime   0 - runTime   4 - ioFreq   7
+  Job  1: startTime   0 - runTime   2 - ioFreq   3
+  Job  2: startTime   0 - runTime   3 - ioFreq   4
+  Job  3: startTime   0 - runTime   4 - ioFreq   3
+  Job  4: startTime   0 - runTime   2 - ioFreq   6
+  Job  5: startTime   0 - runTime   4 - ioFreq   5
+  Job  6: startTime   0 - runTime   2 - ioFreq   7
+  Job  7: startTime   0 - runTime   3 - ioFreq   3
+  Job  8: startTime   0 - runTime   4 - ioFreq   9
+  Job  9: startTime   0 - runTime   4 - ioFreq   9
+  Job 10: startTime   0 - runTime   2 - ioFreq   7
+  Job 11: startTime   0 - runTime   4 - ioFreq   7
+  Job 12: startTime   0 - runTime   2 - ioFreq   1
+
+
+Execution Trace:
+
+[ time 0 ] JOB BEGINS by JOB 0
+[ time 0 ] JOB BEGINS by JOB 1
+[ time 0 ] JOB BEGINS by JOB 2
+[ time 0 ] JOB BEGINS by JOB 3
+[ time 0 ] JOB BEGINS by JOB 4
+[ time 0 ] JOB BEGINS by JOB 5
+[ time 0 ] JOB BEGINS by JOB 6
+[ time 0 ] JOB BEGINS by JOB 7
+[ time 0 ] JOB BEGINS by JOB 8
+[ time 0 ] JOB BEGINS by JOB 9
+[ time 0 ] JOB BEGINS by JOB 10
+[ time 0 ] JOB BEGINS by JOB 11
+[ time 0 ] JOB BEGINS by JOB 12
+[ time 0 ] Run JOB 0 at PRIORITY 2 [ TICKS 9 ALLOT 1 TIME 3 (of 4) ]
+[ time 1 ] Run JOB 0 at PRIORITY 2 [ TICKS 8 ALLOT 1 TIME 2 (of 4) ]
+[ time 2 ] Run JOB 0 at PRIORITY 2 [ TICKS 7 ALLOT 1 TIME 1 (of 4) ]
+[ time 3 ] Run JOB 0 at PRIORITY 2 [ TICKS 6 ALLOT 1 TIME 0 (of 4) ]
+[ time 4 ] FINISHED JOB 0
+[ time 4 ] Run JOB 1 at PRIORITY 2 [ TICKS 9 ALLOT 1 TIME 1 (of 2) ]
+[ time 5 ] Run JOB 1 at PRIORITY 2 [ TICKS 8 ALLOT 1 TIME 0 (of 2) ]
+[ time 6 ] FINISHED JOB 1
+[ time 6 ] Run JOB 2 at PRIORITY 2 [ TICKS 9 ALLOT 1 TIME 2 (of 3) ]
+[ time 7 ] Run JOB 2 at PRIORITY 2 [ TICKS 8 ALLOT 1 TIME 1 (of 3) ]
+[ time 8 ] Run JOB 2 at PRIORITY 2 [ TICKS 7 ALLOT 1 TIME 0 (of 3) ]
+[ time 9 ] FINISHED JOB 2
+[ time 9 ] Run JOB 3 at PRIORITY 2 [ TICKS 9 ALLOT 1 TIME 3 (of 4) ]
+[ time 10 ] Run JOB 3 at PRIORITY 2 [ TICKS 8 ALLOT 1 TIME 2 (of 4) ]
+[ time 11 ] Run JOB 3 at PRIORITY 2 [ TICKS 7 ALLOT 1 TIME 1 (of 4) ]
+[ time 12 ] IO_START by JOB 3
+IO DONE
+[ time 12 ] Run JOB 4 at PRIORITY 2 [ TICKS 9 ALLOT 1 TIME 1 (of 2) ]
+[ time 13 ] Run JOB 4 at PRIORITY 2 [ TICKS 8 ALLOT 1 TIME 0 (of 2) ]
+[ time 14 ] FINISHED JOB 4
+[ time 14 ] Run JOB 5 at PRIORITY 2 [ TICKS 9 ALLOT 1 TIME 3 (of 4) ]
+[ time 15 ] Run JOB 5 at PRIORITY 2 [ TICKS 8 ALLOT 1 TIME 2 (of 4) ]
+[ time 16 ] Run JOB 5 at PRIORITY 2 [ TICKS 7 ALLOT 1 TIME 1 (of 4) ]
+[ time 17 ] IO_DONE by JOB 3
+[ time 17 ] Run JOB 5 at PRIORITY 2 [ TICKS 6 ALLOT 1 TIME 0 (of 4) ]
+[ time 18 ] FINISHED JOB 5
+[ time 18 ] Run JOB 6 at PRIORITY 2 [ TICKS 9 ALLOT 1 TIME 1 (of 2) ]
+[ time 19 ] Run JOB 6 at PRIORITY 2 [ TICKS 8 ALLOT 1 TIME 0 (of 2) ]
+[ time 20 ] FINISHED JOB 6
+[ time 20 ] Run JOB 7 at PRIORITY 2 [ TICKS 9 ALLOT 1 TIME 2 (of 3) ]
+[ time 21 ] Run JOB 7 at PRIORITY 2 [ TICKS 8 ALLOT 1 TIME 1 (of 3) ]
+[ time 22 ] Run JOB 7 at PRIORITY 2 [ TICKS 7 ALLOT 1 TIME 0 (of 3) ]
+[ time 23 ] FINISHED JOB 7
+[ time 23 ] Run JOB 8 at PRIORITY 2 [ TICKS 9 ALLOT 1 TIME 3 (of 4) ]
+[ time 24 ] Run JOB 8 at PRIORITY 2 [ TICKS 8 ALLOT 1 TIME 2 (of 4) ]
+[ time 25 ] Run JOB 8 at PRIORITY 2 [ TICKS 7 ALLOT 1 TIME 1 (of 4) ]
+[ time 26 ] Run JOB 8 at PRIORITY 2 [ TICKS 6 ALLOT 1 TIME 0 (of 4) ]
+[ time 27 ] FINISHED JOB 8
+[ time 27 ] Run JOB 9 at PRIORITY 2 [ TICKS 9 ALLOT 1 TIME 3 (of 4) ]
+[ time 28 ] Run JOB 9 at PRIORITY 2 [ TICKS 8 ALLOT 1 TIME 2 (of 4) ]
+[ time 29 ] Run JOB 9 at PRIORITY 2 [ TICKS 7 ALLOT 1 TIME 1 (of 4) ]
+[ time 30 ] Run JOB 9 at PRIORITY 2 [ TICKS 6 ALLOT 1 TIME 0 (of 4) ]
+[ time 31 ] FINISHED JOB 9
+[ time 31 ] Run JOB 10 at PRIORITY 2 [ TICKS 9 ALLOT 1 TIME 1 (of 2) ]
+[ time 32 ] Run JOB 10 at PRIORITY 2 [ TICKS 8 ALLOT 1 TIME 0 (of 2) ]
+[ time 33 ] FINISHED JOB 10
+[ time 33 ] Run JOB 11 at PRIORITY 2 [ TICKS 9 ALLOT 1 TIME 3 (of 4) ]
+[ time 34 ] Run JOB 11 at PRIORITY 2 [ TICKS 8 ALLOT 1 TIME 2 (of 4) ]
+[ time 35 ] Run JOB 11 at PRIORITY 2 [ TICKS 7 ALLOT 1 TIME 1 (of 4) ]
+[ time 36 ] Run JOB 11 at PRIORITY 2 [ TICKS 6 ALLOT 1 TIME 0 (of 4) ]
+[ time 37 ] FINISHED JOB 11
+[ time 37 ] Run JOB 12 at PRIORITY 2 [ TICKS 9 ALLOT 1 TIME 1 (of 2) ]
+[ time 38 ] IO_START by JOB 12
+IO DONE
+[ time 38 ] Run JOB 3 at PRIORITY 2 [ TICKS 6 ALLOT 1 TIME 0 (of 4) ]
+[ time 39 ] FINISHED JOB 3
+[ time 39 ] IDLE
+[ time 40 ] IDLE
+[ time 41 ] IDLE
+[ time 42 ] IDLE
+[ time 43 ] IO_DONE by JOB 12
+[ time 43 ] Run JOB 12 at PRIORITY 2 [ TICKS 8 ALLOT 1 TIME 0 (of 2) ]
+[ time 44 ] FINISHED JOB 12
+
+Final statistics:
+  Job  0: startTime   0 - response   0 - turnaround   4 - waitTime   0
+  Job  1: startTime   0 - response   4 - turnaround   6 - waitTime   4
+  Job  2: startTime   0 - response   6 - turnaround   9 - waitTime   6
+  Job  3: startTime   0 - response   9 - turnaround  39 - waitTime  35
+  Job  4: startTime   0 - response  12 - turnaround  14 - waitTime  12
+  Job  5: startTime   0 - response  14 - turnaround  18 - waitTime  14
+  Job  6: startTime   0 - response  18 - turnaround  20 - waitTime  18
+  Job  7: startTime   0 - response  20 - turnaround  23 - waitTime  20
+  Job  8: startTime   0 - response  23 - turnaround  27 - waitTime  23
+  Job  9: startTime   0 - response  27 - turnaround  31 - waitTime  27
+  Job 10: startTime   0 - response  31 - turnaround  33 - waitTime  31
+  Job 11: startTime   0 - response  33 - turnaround  37 - waitTime  33
+  Job 12: startTime   0 - response  37 - turnaround  44 - waitTime  42
+
+  Avg 12: startTime n/a - response 18.00 - turnaround 23.46 - waitTime 20.38 - throughput 0.30
+
+throughput cada 2 unidades de tiempo: 0, 0, 0.25, 0.33, 0.25, 0.3, 0.25, 0.29, 0.25, 0.28, 0.3, 0.27, 0.29, 0.27, 0.29, 0.27, 0.28, 0.29, 0.28, 0.29, 0.3, 0.29, 0.3
+
+
